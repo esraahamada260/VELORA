@@ -1,0 +1,363 @@
+:host {
+  display: block;
+}
+
+/* ================================
+   SECTION
+================================ */
+
+.brand-story-section {
+  position: relative;
+  width: 100%;
+  padding: 120px 5% 60px;
+  background: #fef4d9;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* ================================
+   BACKGROUND DECORATIONS
+================================ */
+
+.story-decoration {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+  filter: blur(2px);
+}
+
+.story-decoration-one {
+  width: 420px;
+  height: 420px;
+  top: 30%;
+  left: -220px;
+  background: rgba(243, 148, 106, 0.13);
+}
+
+.story-decoration-two {
+  width: 380px;
+  height: 380px;
+  top: 40%;
+  right: -200px;
+  background: rgba(166, 180, 201, 0.2);
+}
+
+/* ================================
+   HEADING
+================================ */
+
+.story-heading {
+  position: relative;
+  max-width: 720px;
+  margin: 0 auto 45px;
+  padding: 0 20px;
+  text-align: center;
+
+  .section-label {
+    display: inline-block;
+    font-family: 'Darker Grotesque', sans-serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #ec8905;
+  }
+
+  h2 {
+    font-family: 'Abhaya Libre', serif;
+    font-size: clamp(48px, 6vw, 78px);
+    line-height: 0.95;
+    color: #241811;
+    margin: 22px 0;
+  }
+
+  p {
+    max-width: 580px;
+    margin: 0 auto;
+    font-family: 'Darker Grotesque', sans-serif;
+    font-size: 17px;
+    line-height: 1.5;
+    color: #806d5b;
+  }
+
+  .heading-star {
+    display: block;
+    margin-top: 25px;
+    color: #ec8905;
+    font-size: 25px;
+    animation: star-rotate 12s linear infinite;
+  }
+}
+
+@keyframes star-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ================================
+   BUSINESS CARD SHOWCASE
+================================ */
+
+.business-card-showcase {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  perspective: 1600px;
+}
+
+.showcase-label {
+  display: inline-block;
+  margin-bottom: 30px;
+  padding: 8px 18px;
+
+  font-family: 'Darker Grotesque', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  color: #ec8905;
+
+  border: 1px solid rgba(236, 137, 5, 0.35);
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* ================================
+   CARD 3D
+================================ */
+
+.business-card-scene {
+position: relative;
+width: min(720px, 80vw);
+aspect-ratio: 1.75;
+cursor: pointer;
+outline: none;
+perspective: 1600px;
+
+&:focus-visible {
+outline: 2px solid #ec8905;
+outline-offset: 10px;
+}
+}
+
+.business-card-inner {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 1s cubic-bezier(0.2, 0.75, 0.25, 1);
+  will-change: transform;
+}
+
+.business-card-face {
+position: absolute;
+inset: 0;
+width: 100%;
+height: 100%;
+
+backface-visibility: hidden;
+-webkit-backface-visibility: hidden;
+
+img {
+display: block;
+width: 100%;
+height: 100%;
+object-fit: contain;
+}
+}
+
+.card-front {
+transform: rotateY(0deg);
+}
+
+.card-back {
+transform: rotateY(180deg);
+}
+
+/* Hover Flip */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .business-card-scene:not(.is-flipped):hover
+  .business-card-inner {
+    transform: rotateY(180deg);
+  }
+
+  .business-card-scene.is-flipped:hover
+  .business-card-inner {
+    transform: rotateY(360deg);
+  }
+
+}
+
+
+/* Click Flip */
+
+.business-card-scene.is-flipped
+.business-card-inner {
+  transform: rotateY(180deg);
+}
+
+/* ================================
+   INTERACTION HINT
+================================ */
+
+.card-interaction {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+
+  margin-top: 38px;
+}
+
+.interaction-line {
+  width: 35px;
+  height: 1px;
+  background: rgba(56, 42, 37, 0.3);
+}
+
+.interaction-text {
+  font-family: 'Darker Grotesque', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  color: #75665c;
+}
+
+.showcase-caption {
+  margin-top: 14px;
+  font-family: 'Abhaya Libre', serif;
+  font-size: 23px;
+  font-style: italic;
+  color: #382a25;
+  text-align: center;
+}
+
+/* ================================
+   FOOTER
+================================ */
+
+.story-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  max-width: 1200px;
+  margin: 100px auto 0;
+  padding: 22px 30px 0;
+
+  border-top: 1px solid rgba(56, 42, 37, 0.12);
+
+  font-family: 'Darker Grotesque', sans-serif;
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: #75665c;
+}
+
+/* ================================
+   TABLET
+================================ */
+
+@media (max-width: 1024px) {
+
+  .brand-story-section {
+    padding: 100px 5% 50px;
+  }
+
+  .business-card-scene {
+    width: min(680px, 85vw);
+  }
+
+  .story-footer {
+    margin-top: 80px;
+  }
+
+}
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 768px) {
+
+  .brand-story-section {
+    padding: 80px 20px 35px;
+  }
+
+  .story-heading {
+    margin-bottom: 45px;
+
+    h2 {
+      font-size: clamp(44px, 10vw, 62px);
+    }
+
+    p {
+      font-size: 18px;
+    }
+  }
+
+  .showcase-label {
+    font-size: 11px;
+    letter-spacing: 1.8px;
+    margin-bottom: 25px;
+  }
+
+  .business-card-scene {
+    width: 100%;
+    max-width: 560px;
+  }
+
+  .business-card-face {
+    border-radius: 8px;
+  }
+
+  .card-interaction {
+    margin-top: 30px;
+  }
+
+  .showcase-caption {
+    font-size: 20px;
+  }
+
+  .story-footer {
+    margin-top: 65px;
+    padding: 20px 0 0;
+    gap: 15px;
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+}
+
+/* ================================
+   SMALL MOBILE
+================================ */
+
+@media (max-width: 400px) {
+
+  .story-footer {
+    font-size: 9px;
+    letter-spacing: 0.5px;
+  }
+
+  .interaction-text {
+    font-size: 10px;
+  }
+
+}
+
+/* ================================
+   REDUCED MOTION
+================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .heading-star {
+    animation: none;
+  }
+
+  .business-card-inner {
+    transition-duration: 0.01ms;
+  }
+
+}

@@ -1,0 +1,104 @@
+<section class="brand-story-section" id="story">
+
+  <!-- Background Decorations -->
+  <div class="story-decoration story-decoration-one"></div>
+  <div class="story-decoration story-decoration-two"></div>
+
+  <!-- Section Heading -->
+  <div class="story-heading">
+
+    <span class="section-label">01 / OUR STORY</span>
+
+    <h2>
+      Beauty is in<br>
+      the little details.
+    </h2>
+
+
+
+    <span class="heading-star">❊</span>
+
+  </div>
+
+  <!-- Business Card Showcase -->
+  <div class="business-card-showcase">
+
+    <span class="showcase-label">
+      A LITTLE INTRODUCTION TO VELORA
+    </span>
+
+    <div
+      class="business-card-scene"
+      [class.is-flipped]="isFlipped"
+      (click)="toggleCard()"
+      (keydown.enter)="toggleCard()"
+      (keydown.space)="toggleCard(); $event.preventDefault()"
+      tabindex="0"
+      role="button"
+      [attr.aria-pressed]="isFlipped"
+      aria-label="Flip the VELORA business card"
+    >
+
+      <div class="business-card-inner">
+
+        <!-- Front Side -->
+        <div class="business-card-face card-front">
+
+          <img
+            src="/images/story/cardfront.png"
+            alt="VELORA business card front"
+          >
+
+        </div>
+
+        <!-- Back Side -->
+        <div class="business-card-face card-back">
+
+          <img
+            src="/images/story/cardback.png"
+            alt="VELORA business card back"
+          >
+
+        </div>
+
+      </div>
+
+    </div>
+
+      <div class="story-heading">
+      <p>
+        VELORA is a world of beauty, creativity, and thoughtful details.
+        We believe that even the smallest moments deserve to feel special,
+        inspiring everyday rituals through color, care, and a touch of magic.
+      </p>
+    </div>
+
+    <!-- Interaction Hint -->
+    <div class="card-interaction">
+
+      <span class="interaction-line"></span>
+
+      <span class="interaction-text">
+        HOVER TO FLIP
+      </span>
+
+      <span class="interaction-line"></span>
+
+    </div>
+
+    <p class="showcase-caption">
+      Thoughtfully designed. Beautifully experienced.
+    </p>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="story-footer">
+
+    <span>MADE WITH LOVE & CREATIVITY</span>
+
+    <span>THE VELORA WORLD ❊</span>
+
+  </div>
+
+</section>

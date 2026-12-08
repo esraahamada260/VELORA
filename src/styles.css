@@ -1,0 +1,121 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+:root {
+  --velora-yellow: #f8bd35;
+  --velora-peach: #f3946a;
+  --velora-blue: #a6b4c9;
+  --velora-pink: #fadac5;
+  --velora-cream: #fef4d9;
+  --velora-orange: #ec8905;
+
+  --color-background: #fef4d9;
+  --color-text: #382a25;
+
+  --font-heading: 'Abhaya Libre', serif;
+  --font-body: 'Darker Grotesque', sans-serif;
+
+  --container-width: 1440px;
+  --section-padding: 100px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-background);
+  color: var(--color-text);
+  overflow-x: hidden;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+::selection {
+  background: var(--velora-yellow);
+  color: var(--color-text);
+}
+
+/* Typography */
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+p {
+  line-height: 1.6;
+}
+
+/* Layout */
+
+.velora-container {
+  width: min(100% - 48px, var(--container-width));
+  margin-inline: auto;
+}
+
+.velora-section {
+  position: relative;
+  width: 100%;
+  padding-block: var(--section-padding);
+}
+
+/* Buttons */
+
+.velora-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 28px;
+  border: 1px solid var(--color-text);
+  border-radius: 50px;
+  background: var(--color-text);
+  color: var(--velora-cream);
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.velora-button:hover {
+  transform: translateY(-4px);
+  background: var(--velora-orange);
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  :root {
+    --section-padding: 65px;
+  }
+
+  .velora-container {
+    width: min(100% - 32px, var(--container-width));
+  }
+}

@@ -1,0 +1,413 @@
+:host {
+  display: block;
+}
+
+.products-section {
+  position: relative;
+  min-height: 950px;
+  padding: 110px 7% 140px;
+  background: #fef4d9;
+  overflow: hidden;
+}
+
+.products-heading {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  margin-bottom: 75px;
+
+  .section-label {
+    font-family: 'Darker Grotesque', sans-serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #ec8905;
+  }
+
+  h2 {
+    font-family: 'Abhaya Libre', serif;
+    font-size: clamp(48px, 6vw, 78px);
+    line-height: 0.95;
+    color: #241811;
+    margin: 22px 0;
+  }
+
+  p {
+    font-family: 'Darker Grotesque', sans-serif;
+    font-size: 17px;
+    color: #806d5b;
+  }
+}
+
+/* =========================
+   PRODUCTS GRID
+========================= */
+
+.products-stage {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 250px));
+
+  justify-content: center;
+  justify-items: center;
+  align-items: start;
+
+  gap: 28px;
+
+  width: 100%;
+  max-width: 1100px;
+
+  margin: 0 auto;
+
+  perspective: 1200px;
+}
+
+.product-card-wrapper {
+  position: relative;
+
+  width: 100%;
+  max-width: 250px;
+  min-width: 0;
+
+  height: 440px;
+
+  cursor: pointer;
+
+  transform-style: preserve-3d;
+  transform-origin: center center;
+
+  perspective: 1000px;
+}
+
+.product-card-wrapper:nth-child(1) {
+  z-index: 4;
+}
+
+.product-card-wrapper:nth-child(2) {
+  z-index: 3;
+}
+
+.product-card-wrapper:nth-child(3) {
+  z-index: 2;
+}
+
+.product-card-wrapper:nth-child(4) {
+  z-index: 1;
+}
+
+/* =========================
+   DAISY UI HOVER
+========================= */
+
+.product-card-wrapper .hover-3d {
+  width: 100%;
+  height: 100%;
+}
+
+/* =========================
+   PRODUCT CARD
+========================= */
+
+.product-card {
+  position: relative;
+
+  box-sizing: border-box;
+
+  width: 100%;
+  height: 100%;
+
+  padding: 67px 39px 35px;
+
+  border-radius: 180px 180px 18px 18px;
+
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  color: #241811;
+
+  transform-style: preserve-3d;
+
+  cursor: pointer;
+
+  transition:
+    box-shadow 0.4s ease,
+    transform 0.4s ease;
+
+  &:hover {
+    box-shadow: 0 25px 45px rgba(36, 24, 17, 0.13);
+  }
+}
+
+.cleanser-card {
+  background: #f8bd35;
+}
+
+.serum-card {
+  background: #a6b4c9;
+}
+
+.moisturizer-card {
+  background: #fadac5;
+}
+
+.candle-card {
+  background: #f3946a;
+}
+
+/* =========================
+   CARD CONTENT
+========================= */
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  width: 100%;
+
+  font-family: 'Darker Grotesque', sans-serif;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+}
+
+.card-image {
+  width: 100%;
+  height: 235px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 12px 8px;
+
+  box-sizing: border-box;
+
+  transform: translateZ(35px);
+
+  img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    display: block;
+  }
+}
+
+.card-info {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+
+  transform: translateZ(25px);
+
+  .product-category {
+    font-family: 'Darker Grotesque', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  h3 {
+    font-family: 'Abhaya Libre', serif;
+    font-size: 29px;
+
+    margin: 8px 0 3px;
+
+    line-height: 1;
+  }
+
+  p {
+    font-family: 'Darker Grotesque', sans-serif;
+    font-size: 14px;
+
+    margin: 0;
+  }
+}
+
+.card-number {
+  position: absolute;
+
+  right: 18px;
+  top: 45%;
+
+  font-family: 'Abhaya Libre', serif;
+  font-size: 65px;
+
+  opacity: 0.12;
+
+  pointer-events: none;
+}
+
+
+/* =========================
+   TABLETS & SMALL LAPTOPS
+   2 CARDS PER ROW
+========================= */
+
+@media (max-width: 1100px) {
+  .products-section {
+    padding: 100px 5% 120px;
+    min-height: auto;
+  }
+
+  .products-heading {
+    margin-bottom: 65px;
+  }
+
+  .products-stage {
+    grid-template-columns: repeat(2, minmax(0, 250px));
+
+    width: 100%;
+    max-width: 528px;
+
+    gap: 28px;
+  }
+
+  .product-card-wrapper {
+    width: 100%;
+    max-width: 250px;
+    height: 420px;
+  }
+
+  .product-card {
+    padding: 55px 28px 30px;
+  }
+
+  .card-image {
+    height: 215px;
+  }
+
+  .card-info {
+    h3 {
+      font-size: 27px;
+    }
+  }
+}
+
+/* =========================
+   TABLET PORTRAIT
+========================= */
+
+@media (min-width: 481px) and (max-width: 768px) {
+  .products-section {
+    padding: 85px 5% 100px;
+  }
+
+  .products-heading {
+    margin-bottom: 55px;
+
+    h2 {
+      font-size: clamp(48px, 8vw, 64px);
+    }
+
+    p {
+      font-size: 15px;
+    }
+  }
+
+  .products-stage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    width: 100%;
+    max-width: 528px;
+
+    gap: 28px;
+  }
+
+  .product-card-wrapper {
+    width: 100%;
+    max-width: 250px;
+    height: 390px;
+  }
+
+  .product-card {
+    padding: 48px 20px 25px;
+  }
+
+  .card-top {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .card-image {
+    height: 190px;
+    padding: 8px 4px;
+  }
+
+  .card-info {
+    .product-category {
+      font-size: 9px;
+      letter-spacing: 1.3px;
+    }
+
+    h3 {
+      font-size: 25px;
+    }
+
+    p {
+      font-size: 13px;
+    }
+  }
+
+  .card-number {
+    font-size: 55px;
+  }
+}
+
+/* =========================
+   MOBILE
+   1 CARD PER ROW
+========================= */
+
+@media (max-width: 480px) {
+  .products-section {
+    padding: 75px 6% 90px;
+  }
+
+  .products-heading {
+    margin-bottom: 45px;
+
+    h2 {
+      font-size: 48px;
+    }
+
+    p {
+      font-size: 15px;
+    }
+  }
+
+  .products-stage {
+    grid-template-columns: minmax(0, 250px);
+
+    justify-content: center;
+
+    width: 100%;
+    max-width: 250px;
+
+    gap: 28px;
+  }
+
+  .product-card-wrapper {
+    width: 100%;
+    max-width: 250px;
+    height: 400px;
+  }
+
+  .product-card {
+    padding: 50px 25px 28px;
+  }
+
+  .card-image {
+    height: 205px;
+  }
+
+  .card-info {
+    h3 {
+      font-size: 27px;
+    }
+  }
+}

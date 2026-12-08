@@ -1,0 +1,258 @@
+:host {
+  display: block;
+}
+
+.footer-section {
+  position: relative;
+  overflow: hidden;
+  padding: 90px 7% 25px;
+  background: #fef4d9;
+  color: #382a25;
+}
+
+/* =========================
+   FOOTER TOP
+========================= */
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 1fr;
+  gap: 70px;
+  padding-bottom: 85px;
+}
+
+/* =========================
+   BRAND
+========================= */
+
+.footer-logo {
+  display: inline-block;
+  color: #382a25;
+  font-family: 'Abhaya Libre', serif;
+  font-size: clamp(55px, 7vw, 90px);
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  letter-spacing: -3px;
+
+  span {
+    color: #f3946a;
+  }
+}
+
+.footer-tagline {
+  margin-top: 22px;
+  font-family: 'Darker Grotesque', sans-serif;
+  font-size: 20px;
+  line-height: 1.4;
+  color: #76635a;
+}
+
+.footer-contact-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 25px;
+  margin-top: 28px;
+  padding: 13px 23px;
+  border-radius: 50px;
+  background: #f3946a;
+  color: #382a25;
+  font-family: 'Darker Grotesque', sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+
+  span {
+    font-size: 20px;
+  }
+
+  &:hover {
+    background: #382a25;
+    color: #fef4d9;
+    transform: translateY(-4px);
+  }
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.footer-navigation {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+.footer-label {
+  display: block;
+  margin-bottom: 18px;
+  color: #ec8905;
+  font-family: 'Darker Grotesque', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.footer-navigation a {
+  color: #76635a;
+  font-family: 'Darker Grotesque', sans-serif;
+  font-size: 18px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+
+  &:hover {
+    color: #f3946a;
+    transform: translateX(5px);
+  }
+}
+
+/* =========================
+   CREATIVE NOTE
+========================= */
+
+.footer-note {
+  position: relative;
+
+  h3 {
+    margin: 0;
+    color: #382a25;
+    font-family: 'Abhaya Libre', serif;
+    font-size: clamp(35px, 4vw, 53px);
+    font-weight: 600;
+    line-height: 1.05;
+
+    span {
+      color: #f3946a;
+    }
+  }
+}
+
+.footer-decoration {
+  position: absolute;
+  right: 10px;
+  bottom: -45px;
+  color: #f3946a;
+  font-size: 75px;
+  animation: footerRotate 15s linear infinite;
+}
+
+@keyframes footerRotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================
+   FOOTER BOTTOM
+========================= */
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding-top: 25px;
+  border-top: 1px solid rgba(56, 42, 37, 0.18);
+}
+
+.footer-credit,
+.footer-copyright {
+  margin: 0;
+  color: #76635a;
+  font-family: 'Darker Grotesque', sans-serif;
+  font-size: 15px;
+}
+
+.footer-credit span {
+  color: #382a25;
+  font-weight: 700;
+}
+
+.back-to-top {
+  color: #382a25;
+  font-family: 'Darker Grotesque', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-decoration: none;
+  transition: color 0.3s ease;
+
+  &:hover {
+    color: #f3946a;
+  }
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 900px) {
+  .footer-top {
+    grid-template-columns: 1fr 1fr;
+    gap: 55px 35px;
+  }
+
+  .footer-note {
+    grid-column: 1 / -1;
+  }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+  .footer-section {
+    padding: 65px 6% 22px;
+  }
+
+  .footer-top {
+    grid-template-columns: 1fr 1fr;
+    gap: 45px 20px;
+    padding-bottom: 55px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .footer-logo {
+    font-size: 65px;
+  }
+
+  .footer-tagline {
+    font-size: 18px;
+  }
+
+  .footer-navigation a {
+    font-size: 16px;
+  }
+
+  .footer-note {
+    grid-column: 1 / -1;
+
+    h3 {
+      font-size: 42px;
+    }
+  }
+
+  .footer-decoration {
+    right: 20px;
+    bottom: -35px;
+    font-size: 55px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .footer-credit,
+  .footer-copyright {
+    font-size: 14px;
+  }
+}
