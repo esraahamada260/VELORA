@@ -1,7 +1,7 @@
 # VELORA | Creative Skincare & Self-Care Brand
 
 <p align="center">
-  <img src="public/favicon.ico" alt="VELORA Logo" width="100" />
+  <img src="public/favicon.svg" alt="VELORA Logo" width="100" />
 </p>
 
 <h3 align="center">A Creative Digital Experience for Skincare & Self-Care</h3>
