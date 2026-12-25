@@ -1,3 +1,6 @@
+## Project Demo
+https://github.com/user-attachments/assets/54204250-857e-4ad0-834a-dae0723eeaab
+
 # VELORA | Creative Skincare & Self-Care Brand
 
 <p align="center">
